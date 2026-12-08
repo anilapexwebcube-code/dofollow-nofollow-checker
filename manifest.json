@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Dofollow Nofollow Checker – Link Badges & Bulk Backlink Checker",
+  "short_name": "Dofollow Checker",
+  "version": "1.1.1",
+  "description": "Shows a DO / NO badge on every link of the page you are on (dofollow or nofollow), plus a bulk backlink checker with Excel export.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "lib/core.js",
+        "content/overlay.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Open Dofollow Nofollow Checker"
+    },
+    "toggle-badges": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Show / hide DO and NO badges on links"
+    }
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Dofollow Nofollow Checker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
